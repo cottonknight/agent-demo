@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: langchain4j-agent-demo
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+agent:
+  ai:
+    base-url: ${AI_BASE_URL:https://api.openai.com/v1}
+    api-key: ${AI_API_KEY:sk-placeholder-for-local-testing}
+    chat-model: ${AI_CHAT_MODEL:gpt-4o-mini}
+    embedding-model: ${AI_EMBEDDING_MODEL:text-embedding-3-small}
+    temperature: ${AI_TEMPERATURE:0.2}
+    max-tokens: ${AI_MAX_TOKENS:1200}
+  memory:
+    window: ${AGENT_MEMORY_WINDOW:12}
+  knowledge:
+    path: ${KNOWLEDGE_PATH:knowledge}
+    max-results: ${KNOWLEDGE_MAX_RESULTS:3}
+    min-score: ${KNOWLEDGE_MIN_SCORE:0.6}
+    max-segment-size: ${KNOWLEDGE_SEGMENT_SIZE:500}
+    max-overlap-size: ${KNOWLEDGE_SEGMENT_OVERLAP:80}
+
+logging:
+  level:
+    root: INFO
+    com.example.agentdemo: INFO
